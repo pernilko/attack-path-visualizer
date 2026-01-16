@@ -1,0 +1,26 @@
+assume_breach: frontend
+
+assets:
+  - id: frontend
+    type: web
+    exposed: true
+    sensitivity: 1
+
+  - id: api
+    type: postgressql
+    exposed: false
+    sensitivity: 5
+
+  - id: database
+    type: service
+    exposed: false
+    sensitivity: 3
+
+connections:
+  - from_asset: frontend
+    to_asset: api
+    auth: jwt
+
+  - from_asset: api
+    to_asset: database
+    auth: service_account
